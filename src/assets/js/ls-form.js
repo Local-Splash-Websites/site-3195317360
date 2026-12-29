@@ -27,6 +27,7 @@
           if (ok) { ok.hidden = false; ok.style.display = 'block'; }
           form.reset();
           form.style.display = ok && !form.contains(ok) ? 'none' : form.style.display;
+          window.location.assign('/thank-you/');
           return;
         }
         if (!bad) {
