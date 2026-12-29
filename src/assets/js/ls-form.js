@@ -17,7 +17,7 @@
         method: 'POST', headers: { 'Accept': 'application/json' }, credentials: 'same-origin',
         body: new URLSearchParams(new FormData(form))
       }).then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && d.ok !== false, message: d.message }; });
+        return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && d != null && d.ok === true, message: d == null ? undefined : d.message }; });
       }).catch(function () {
         return { ok: false, message: 'That didn\u2019t work. Please try again.' };
       }).then(function (res) {
@@ -37,7 +37,7 @@
           form.appendChild(bad);
         }
         bad.hidden = false; bad.style.display = 'block';
-        if (res.message) bad.textContent = res.message;
+        bad.textContent = res.message || 'That didn\u2019t work. Please try again.';
       });
     });
   });
